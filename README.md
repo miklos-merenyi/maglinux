@@ -399,7 +399,7 @@ Copy all of it to the root of the device's card (from a PC, or over SSH to
    watchdog (driver `alim6117_wdt`, `third_party/alim6117_wdt/`, built by the `kmod`
    stage, loaded by `maglinux-watchdog.service` on Vortex86 CPUs only) is fed by the
    service every 2 s, from boot on. If Linux or the service stop, the hardware resets
-   the machine after **120 s** (`/etc/modprobe.d/alim6117_wdt.conf`). It also covers a
+   the machine after **511 s**, the driver's maximum (`/etc/modprobe.d/alim6117_wdt.conf`). It also covers a
    reboot: from its start nothing feeds it, so a hung shutdown is reset too; at the end
    of a normal shutdown the driver stops it. Stopping the service by hand (`systemctl
    stop`) stops the hardware watchdog too.
