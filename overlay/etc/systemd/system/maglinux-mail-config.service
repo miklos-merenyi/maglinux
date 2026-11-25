@@ -1,0 +1,11 @@
+[Unit]
+Description=Mail settings from the SD card (/run/sdcard/config/mail.cfg)
+After=maglinux-hostname.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/maglinux-mail-config
+
+[Install]
+WantedBy=multi-user.target

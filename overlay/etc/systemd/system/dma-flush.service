@@ -1,0 +1,7 @@
+[Unit]
+Description=Send the mails waiting in dma's queue
+After=network-online.target maglinux-mail-config.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/dma -q

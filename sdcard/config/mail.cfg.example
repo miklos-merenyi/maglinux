@@ -1,0 +1,17 @@
+# Mail from this device, sent through a mail server (dma). To use it, copy this file
+# to mail.cfg and edit it. Read at every boot. Mail to root and maguser goes to "to".
+# Without mail.cfg, mail stays on the device (/var/mail/maguser).
+
+# The mail server (SMTP) and how to connect: tls=starttls (usually port 587),
+# tls=tls (usually port 465) or tls=none (no encryption, e.g. a server on the LAN)
+server=smtp.example.com
+port=587
+tls=starttls
+
+# Login at the mail server (leave both empty if it needs none). Gmail: an app password.
+user=device@example.com
+password=secret
+
+# Sender address, and where the mail goes
+from=device@example.com
+to=you@example.com

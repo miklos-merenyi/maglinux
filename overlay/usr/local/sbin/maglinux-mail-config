@@ -1,0 +1,60 @@
+#!/bin/sh
+# Configure the mail system (dma) from the SD card's config/mail.cfg (run at boot by
+# maglinux-mail-config.service): server, port, tls, user, password, from, to (see
+# mail.cfg.example). Mail to root and maguser (and any local name) goes to "to".
+# Without mail.cfg (or without server/to): local delivery only (/var/mail/maguser).
+set -eu
+CFG="${MAIL_CFG:-/run/sdcard/config/mail.cfg}"
+USER_NAME=maguser
+
+server= port= tls=starttls user= password= from= to=
+if [ -f "$CFG" ]; then
+    while IFS= read -r line || [ -n "$line" ]; do
+        line=$(printf '%s' "$line" | sed -e 's/^\xEF\xBB\xBF//' -e 's/\r$//' \
+                                         -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+        case "$line" in ""|\#*) continue ;; esac
+        key=$(printf '%s' "${line%%=*}" | sed 's/[[:space:]]*$//')
+        value=$(printf '%s' "${line#*=}" | sed 's/^[[:space:]]*//')
+        case "$key" in
+            server|port|tls|user|password|from|to) eval "$key=\$value" ;;
+            *) echo "$CFG: unknown setting '$key', ignored" >&2 ;;
+        esac
+    done < "$CFG"
+fi
+
+hostname > /etc/mailname
+umask 022
+if [ -z "$server" ] || [ -z "$to" ]; then
+    printf 'MAILNAME /etc/mailname\nALIASES /etc/aliases\n' > /etc/dma/dma.conf
+    printf 'root: %s\n' "$USER_NAME" > /etc/aliases
+    : > /etc/dma/auth.conf
+    echo "mail: no ${CFG##*/} (or no server/to): mail stays on this device (/var/mail/$USER_NAME)"
+else
+    {
+        echo "# Written at boot by maglinux-mail-config from $CFG"
+        echo "MAILNAME /etc/mailname"
+        echo "ALIASES /etc/aliases"
+        echo "SMARTHOST $server"
+        echo "PORT ${port:-25}"
+        case "$tls" in
+            starttls) echo "SECURETRANSFER"; echo "STARTTLS" ;;
+            tls)      echo "SECURETRANSFER" ;;
+            none)     ;;
+            *) echo "$CFG: tls=$tls unknown (starttls, tls, none): using starttls" >&2
+               echo "SECURETRANSFER"; echo "STARTTLS" ;;
+        esac
+        [ -n "$user" ] && echo "AUTHPATH /etc/dma/auth.conf"
+        [ -n "$from" ] && echo "MASQUERADE $from"
+    } > /etc/dma/dma.conf
+    # Every local recipient (root, maguser, ...) goes to "to"
+    printf 'root: %s\n%s: %s\n*: %s\n' "$to" "$USER_NAME" "$to" "$to" > /etc/aliases
+    if [ -n "$user" ]; then printf '%s|%s:%s\n' "$user" "$server" "$password" > /etc/dma/auth.conf
+    else : > /etc/dma/auth.conf; fi
+    echo "mail: through $server:${port:-25} (tls=$tls${user:+, login $user}), to $to"
+fi
+# dma reads its configuration as group mail (setgid): the password stays out of reach
+chown root:mail /etc/dma/dma.conf /etc/dma/auth.conf
+chmod 0640 /etc/dma/dma.conf /etc/dma/auth.conf
+# For scripts (readable, without the password): MAIL_FROM for "mail -r", MAIL_TO
+printf '# Written at boot by maglinux-mail-config\nMAIL_SERVER="%s"\nMAIL_FROM="%s"\nMAIL_TO="%s"\n' \
+    "$server${server:+:${port:-25}}" "$from" "$to" > /etc/default/maglinux-mail

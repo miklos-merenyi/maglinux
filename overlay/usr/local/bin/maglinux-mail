@@ -1,0 +1,25 @@
+#!/bin/sh
+# maglinux-mail status|test [address]|queue|flush - mail from this device (dma)
+#   status  where mail goes (the SD card's config/mail.cfg)
+#   test    send a test mail (to the configured recipient, or to [address])
+#   queue   the mails waiting to be sent      flush   try to send them now
+# Scripts: mail -r "$MAIL_FROM" -s subject address  (MAIL_FROM etc. from /etc/default/maglinux-mail)
+MAIL_SERVER= MAIL_FROM= MAIL_TO=
+. /etc/default/maglinux-mail 2>/dev/null
+case "${1:-status}" in
+    status)
+        if [ -n "$MAIL_SERVER" ]; then
+            echo "mail goes through $MAIL_SERVER to $MAIL_TO${MAIL_FROM:+ (sender $MAIL_FROM)}"
+        else
+            echo "no mail server configured (config/mail.cfg on the SD card): mail stays on this device"
+        fi ;;
+    test)
+        to=${2:-root}
+        printf 'Test mail from %s (%s), sent at %s.\n' "$(hostname)" \
+            "$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p')" "$(date)" |
+            mail ${MAIL_FROM:+-r "$MAIL_FROM"} -s "maglinux test mail from $(hostname)" "$to" &&
+            echo "Test mail handed to dma (to $to). Check: maglinux-mail queue, sudo journalctl -t dma" ;;
+    queue) mailq ;;
+    flush) sudo /usr/sbin/dma -q && echo "Queue flushed." ;;
+    *) echo "usage: maglinux-mail status|test [address]|queue|flush" >&2; exit 2 ;;
+esac

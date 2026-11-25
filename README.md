@@ -442,3 +442,22 @@ uses ports 40000-40100. Settings: `/etc/vsftpd.conf` (from `overlay/`).
 **Plain FTP sends the password unencrypted:** use it only on the local network or through
 the WireGuard tunnel. SFTP (`sftp maguser@<address>`, or FileZilla/WinSCP with SFTP) goes
 through the SSH server, is encrypted and always available.
+
+---
+
+## 16. Mail (send only)
+
+The device sends mail through a mail server (`dma`, with a queue: mail that cannot be
+sent, e.g. while offline, is tried again every 5 minutes). The settings come from
+`config/mail.cfg` on the SD card, read at every boot (copy `config/mail.cfg.example`
+and edit it): `server`, `port`, `tls` (`starttls`, `tls` or `none`), `user`,
+`password` (e.g. a Gmail app password), `from`, `to`. Mail to root and maguser goes to
+`to`. Without `mail.cfg`, mail stays on the device (`/var/mail/maguser`).
+
+* **`maglinux-mail status`**: where mail goes; **`maglinux-mail test [address]`**: a
+  test mail; **`maglinux-mail queue`** / **`flush`**: the waiting mails / send them now.
+* **From scripts:** `mail -s "subject" root` (or an address); the sender is `from`.
+  `/etc/default/maglinux-mail` has `MAIL_FROM` and `MAIL_TO`.
+* **Log:** `sudo journalctl -t dma`.
+* The password is on the card unencrypted (and on the device readable only by root and
+  dma): use a mail account just for the devices.

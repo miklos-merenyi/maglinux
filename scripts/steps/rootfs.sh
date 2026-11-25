@@ -146,6 +146,11 @@ sudo chroot "$R" systemctl enable -q maglinux-watchdogd.service
 sudo chroot "$R" systemctl disable -q vsftpd.service
 echo "$USER_NAME" | sudo tee "$R/etc/vsftpd.user_list" >/dev/null
 
+# Mail (dma): settings from the SD card at boot; the queue is flushed by a timer
+# (dma's own cron job needs cron, which is not installed)
+sudo chroot "$R" systemctl enable -q maglinux-mail-config.service dma-flush.timer
+sudo rm -f "$R/etc/cron.d/dma"
+
 # Hostname from the SD card (config/hostname.cfg, written by image.sh), set at boot
 sudo chroot "$R" systemctl enable -q maglinux-hostname.service
 # Wired network from the SD card (config/network.cfg: fixed address, otherwise DHCP)

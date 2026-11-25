@@ -31,6 +31,10 @@ traceroute
 curl
 # FTP server, off by default (ftp-start / ftp-stop, /etc/vsftpd.conf from the overlay)
 vsftpd
+# Mail, send only, through a mail server given on the SD card (config/mail.cfg):
+# dma (with a queue), "mail" (bsd-mailx)
+dma
+bsd-mailx
 ca-certificates
 
 # Clock: no NTP; maglin sets it from GPS and writes it to the hardware clock with
