@@ -29,6 +29,8 @@ wireguard-tools
 iputils-ping
 traceroute
 curl
+# FTP server, off by default (ftp-start / ftp-stop, /etc/vsftpd.conf from the overlay)
+vsftpd
 ca-certificates
 
 # Clock: no NTP; maglin sets it from GPS and writes it to the hardware clock with

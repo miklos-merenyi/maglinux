@@ -1,0 +1,25 @@
+#!/bin/sh
+# maglinux-ftp status|enable|disable - the FTP server (vsftpd), off by default
+#   enable   start it, and keep it on across reboots
+#   disable  stop it, and keep it off
+#   status   on or off, and the address to connect to
+# Short names (symlinks to this script): ftp-start = enable, ftp-stop = disable,
+# ftp-query = status. "status" exits with 0 when it runs. Uses sudo (maguser: no password).
+case "${0##*/}" in
+    ftp-start) set -- enable ;;
+    ftp-stop)  set -- disable ;;
+    ftp-query) set -- status ;;
+esac
+case "${1:-status}" in
+    enable)  sudo systemctl enable --now -q vsftpd.service || exit 1 ;;
+    disable) sudo systemctl disable --now -q vsftpd.service || exit 1 ;;
+    status)  ;;
+    *) echo "usage: maglinux-ftp status|enable|disable (or ftp-query, ftp-start, ftp-stop)" >&2; exit 2 ;;
+esac
+if systemctl is-active -q vsftpd.service; then
+    ip=$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+    echo "FTP server ON: ftp://${ip:-<address>}/ (login: $(id -un) and its password; plain FTP, not encrypted)"
+    exit 0
+fi
+echo "FTP server off (ftp-start to switch it on)"
+[ "${1:-status}" = disable ] && exit 0 || exit 1

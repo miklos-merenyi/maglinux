@@ -422,3 +422,23 @@ Enable watchdog.
 * **Restarting `maglinux-watchdogd` while maglin runs:** maglin's feeds no longer reach
   the new service ("WD idle"); restart maglin afterwards.
 * Needs a maglin package that sends "stop" when it ends on purpose.
+
+---
+
+## 15. FTP server (off by default)
+
+`vsftpd` is installed but off. In a terminal (as maguser):
+
+* **`ftp-start`**: start it, and keep it on across reboots; prints the address
+  (`ftp://<address>/`);
+* **`ftp-stop`**: stop it, and keep it off;
+* **`ftp-query`**: on or off (exit code 0 when on).
+
+Long form: `maglinux-ftp enable|disable|status`. Log in as maguser with its password;
+anonymous and root logins are off, uploads are allowed, and the whole file system is
+reachable as far as maguser may (its home, the SD card in `/run/sdcard`). Passive mode
+uses ports 40000-40100. Settings: `/etc/vsftpd.conf` (from `overlay/`).
+
+**Plain FTP sends the password unencrypted:** use it only on the local network or through
+the WireGuard tunnel. SFTP (`sftp maguser@<address>`, or FileZilla/WinSCP with SFTP) goes
+through the SSH server, is encrypted and always available.
