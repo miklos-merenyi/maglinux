@@ -9,7 +9,7 @@ VNC_PASS="maguser"
 ROOT_PASS="magroot"
 
 BTRFS_SIZE="2000M"   # rootfs.btrfs (sparse) on the FAT partition
-IMG_SIZE="4000M"     # SD card image
+IMG_SIZE="3780M"     # SD card image
 # Largest size the FAT partition can grow to on the first boot (on a larger card the
 # rest stays unused). Its FAT tables are sized for this at build time, which costs
 # 2 MiB per GiB of FAT_MAX_SIZE with 4K clusters (128 MiB for 64G) on every card.
