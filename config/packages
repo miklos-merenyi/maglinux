@@ -37,9 +37,11 @@ dma
 bsd-mailx
 ca-certificates
 
-# Clock: no NTP; maglin sets it from GPS and writes it to the hardware clock with
-# hwclock (util-linux-extra), which the kernel reads at boot
+# Clock: maglin sets it from GPS and writes it to the hardware clock with hwclock
+# (util-linux-extra), which the kernel reads at boot. The NTP client is installed but
+# off (rootfs.sh): "sudo timedatectl set-ntp true" switches it on
 util-linux-extra
+systemd-timesyncd
 
 # System tools
 polkitd

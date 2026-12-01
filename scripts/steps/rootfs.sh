@@ -161,6 +161,9 @@ sudo chroot "$R" systemctl enable -q maglinux-network.service
 # etc/apt/apt.conf.d/50maglinux-hwclock-cap in the overlay sets it again after upgrades.
 # Without NTP the kernel sets the clock from the hardware clock at boot.
 sudo chroot "$R" setcap cap_sys_time+ep /usr/sbin/hwclock
+# The NTP client is installed but off: it would set the clock alongside maglin's GPS
+# time. "sudo timedatectl set-ntp true / false" switches it on / off (kept across reboots).
+sudo chroot "$R" systemctl disable -q systemd-timesyncd.service
 
 # GSettings defaults from the overlay (usr/share/glib-2.0/schemas/*.gschema.override)
 sudo chroot "$R" glib-compile-schemas --strict /usr/share/glib-2.0/schemas

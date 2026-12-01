@@ -209,10 +209,13 @@ without booting the device:
   `sudo systemctl restart wg-quick@wg0` imports it again.
 * **Do not add a `DNS =` line:** `resolvconf` is not installed, and `wg-quick` fails with it.
 * **The clock must be right:** the server rejects handshakes with a timestamp older
-  than the last one it saw. The main system has no NTP: maglin sets the clock from
-  GPS and writes it to the hardware clock, which the kernel reads at boot, so the
-  tunnel starts with the hardware clock's time. The rescue system waits for the
-  first NTP sync (`systemd-timesyncd`, outgoing UDP port 123), at most 2 minutes.
+  than the last one it saw. In the main system maglin sets the clock from GPS and
+  writes it to the hardware clock, which the kernel reads at boot, so the tunnel
+  starts with the hardware clock's time. Its NTP client (`systemd-timesyncd`) is
+  installed but off; `sudo timedatectl set-ntp true` switches it on (kept across
+  reboots; `false`: off again), but then it sets the clock alongside maglin's GPS
+  time. The rescue system always uses NTP and waits for the first sync (outgoing UDP
+  port 123), at most 2 minutes.
 * **The rescue system brings up the same tunnel**, from the same
   `config/wireguard/wg0.conf` on the card. Both systems use the same key, so only
   one of them can be up at a time, which is always the case on one device.
