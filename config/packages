@@ -50,6 +50,11 @@ sudo
 mc
 nano
 vim-tiny
+# Serial terminals for testing instruments (stop maglin first, it keeps its ports
+# open): GtkTerm in the desktop (Accessories > Serial port terminal), picocom in a
+# terminal or over SSH
+gtkterm
+picocom
 
 # Local X (vesa/fbdev for boards without a KMS driver, intel for i945-class GPUs)
 xserver-xorg-core
