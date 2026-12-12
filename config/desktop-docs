@@ -1,0 +1,5 @@
+# Documents copied from docs/ to maguser's desktop (rootfs stage), one file name per
+# line; they open in the PDF viewer (atril). Changing this list or a listed file
+# reruns rootfs.
+MagLinux and maglin manual v2.0.pdf
+Magrec-4C Quick Guide v2.0.pdf

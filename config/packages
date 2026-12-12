@@ -72,6 +72,8 @@ dbus-x11
 # Status line in the top panel (maglinux-status: hostname, IP, load, VNC, maglin)
 xfce4-genmon-plugin
 mousepad
+# PDF viewer for the manuals on the desktop (config/desktop-docs)
+atril
 
 # Pendrives: mounted when plugged in, in maguser's XFCE session (thunar-volman ->
 # udisks2, under /media/maguser/<label>); ntfs-3g for NTFS (FAT/exFAT: kernel);

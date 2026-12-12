@@ -79,7 +79,11 @@ $(KMOD): $(BASE) config/sources.list $(call tree,third_party) $(STEPS)/kmod.sh $
 	$(STEPS)/kmod.sh
 	touch $@
 
-$(ROOTFS): $(BASE) $(KMOD) config/settings.sh $(call tree,overlay) $(wildcard debs/*.deb) $(STEPS)/rootfs.sh $(LIB)
+# Documents for the desktop: the names listed in config/desktop-docs, in docs/ (spaces escaped)
+DESKTOP_DOCS := $(shell sed -e '/^[[:space:]]*\(\#\|$$\)/d' -e 's/ /\\ /g' -e 's|^|docs/|' config/desktop-docs)
+
+$(ROOTFS): $(BASE) $(KMOD) config/settings.sh $(call tree,overlay) $(wildcard debs/*.deb) \
+		config/desktop-docs $(DESKTOP_DOCS) $(STEPS)/rootfs.sh $(LIB)
 	$(STEPS)/rootfs.sh
 	touch $@
 

@@ -251,6 +251,9 @@ No window opens; Thunar shows the drive in its side pane, where it can be ejecte
 * **maglin.ini on the desktop:** opens `/run/sdcard/config/maglin.ini` in Mousepad as
   ISO-8859-2 (`mousepad --encoding=ISO-8859-2`), the encoding of the Hungarian
   comments in it (the file is not UTF-8).
+* **Manuals on the desktop:** the PDFs listed in `config/desktop-docs` are copied
+  from `docs/` to `~/Desktop` in the rootfs stage (a changed list or PDF reruns it);
+  they open in Atril.
 
 ---
 

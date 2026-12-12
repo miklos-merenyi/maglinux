@@ -66,6 +66,15 @@ if [[ -d $REPO/overlay/home/$USER_NAME ]]; then
     sudo find "$H" -mindepth 1 \( -type d -o -type f \) -exec chmod go-w {} +
 fi
 
+# Documents on the desktop (config/desktop-docs: file names in docs/)
+H="$R/home/$USER_NAME"
+while IFS= read -r doc; do
+    [[ $doc =~ ^[[:space:]]*(#|$) ]] && continue
+    [[ -f $REPO/docs/$doc ]] || { echo "ERROR: docs/$doc (config/desktop-docs) not found" >&2; exit 1; }
+    sudo install -D -m 644 "$REPO/docs/$doc" "$H/Desktop/$doc"
+done < "$REPO/config/desktop-docs"
+sudo chroot "$R" chown -R -h "$USER_NAME:$USER_NAME" "/home/$USER_NAME/Desktop"
+
 # Local packages (debs/*.deb), after the default user exists (the maglin package gives
 # it /opt/maglin). dpkg does not download anything: their dependencies must be listed
 # in config/packages, otherwise the build fails here.
