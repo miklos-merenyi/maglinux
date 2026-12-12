@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=maglin.ini
-Comment=Edit maglin.ini in Mousepad (ISO-8859-2, Hungarian Latin-2)
-Exec=mousepad --encoding=ISO-8859-2 /run/sdcard/config/maglin.ini
+Comment=Edit maglin.ini in Mousepad (UTF-8)
+Exec=mousepad --encoding=UTF-8 /run/sdcard/config/maglin.ini
 Icon=org.xfce.mousepad
 Terminal=false

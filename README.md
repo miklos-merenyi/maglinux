@@ -249,8 +249,12 @@ No window opens; Thunar shows the drive in its side pane, where it can be ejecte
   maguser's `~/.config/menus/xfce-applications.menu` (the system menu with its
   Layout extended); without the confedit package the entry is hidden.
 * **maglin.ini on the desktop:** opens `/run/sdcard/config/maglin.ini` in Mousepad as
-  ISO-8859-2 (`mousepad --encoding=ISO-8859-2`), the encoding of the Hungarian
-  comments in it (the file is not UTF-8).
+  UTF-8 (`mousepad --encoding=UTF-8`). The file is UTF-8 (now plain ASCII, comments in
+  English): maglin runs in the C.UTF-8 locale and passes the values to GTK unchanged, so
+  accented letters in a Latin-2 file would show as "?". A UTF-8 byte order mark (BOM,
+  written e.g. by older Windows Notepad) is skipped by maglin and ConfEdit (the INI
+  parser, `units/c/ini_file.cpp` in maglin), and ConfEdit keeps it when saving; older
+  maglin versions misread the first line then, so the file starts with a comment.
 * **Manuals on the desktop:** the PDFs listed in `config/desktop-docs` are copied
   from `docs/` to `~/Desktop` in the rootfs stage (a changed list or PDF reruns it);
   they open in Atril.
