@@ -153,6 +153,25 @@ anything, so the packages' dependencies must be listed in `config/packages`
 To update a package, replace the old `.deb` with the new one: deleting a file is
 not noticed by `make`, so run `make clean` if you only remove one.
 
+The `maglin` and `confedit` packages are built in the maglin repository (here
+`../maglin`): `make all` builds both programs and both packages into its
+`deb-build/` (in its i386 build container, see its `Dockerfile`). Copy them here
+replacing the old ones, so that `debs/` holds only one version of each package
+(`dpkg -i` with two versions of the same package installs one of them, whichever
+comes last):
+
+```sh
+cd ../maglin
+docker run --rm -v "$PWD":/src -u "$(id -u):$(id -g)" maglin-build make all
+cd ../maglinux
+rm -f debs/maglin_*.deb debs/confedit_*.deb
+cp ../maglin/deb-build/maglin_*.deb ../maglin/deb-build/confedit_*.deb debs/
+ls debs/
+```
+
+`deb-build/` keeps older versions too: if it holds more than one `maglin_*.deb` or
+`confedit_*.deb`, copy only the newest one of each.
+
 Files in `overlay/` are copied into the main system's root. `overlay/home/maguser/`
 (the default user, `USER_NAME`) is copied after the user is created and is owned
 by the user; another directory under `overlay/home/` fails the build.
