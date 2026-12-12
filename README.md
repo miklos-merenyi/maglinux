@@ -248,6 +248,9 @@ No window opens; Thunar shows the drive in its side pane, where it can be ejecte
   The menu entry is `/usr/share/applications/maglin-confedit.desktop`, placed by
   maguser's `~/.config/menus/xfce-applications.menu` (the system menu with its
   Layout extended); without the confedit package the entry is hidden.
+* **maglin.ini on the desktop:** opens `/run/sdcard/config/maglin.ini` in Mousepad as
+  ISO-8859-2 (`mousepad --encoding=ISO-8859-2`), the encoding of the Hungarian
+  comments in it (the file is not UTF-8).
 
 ---
 
