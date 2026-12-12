@@ -242,6 +242,12 @@ No window opens; Thunar shows the drive in its side pane, where it can be ejecte
 * **Desktop launchers:** with gvfs, XFCE asks before running a launcher that is not
   marked as trusted. `/usr/local/lib/maglinux/trust-launchers` marks the MagLin
   launchers at every login (`~/.config/autostart/maglinux-trust-launchers.desktop`).
+* **MagLin Settings:** the desktop launcher and the application menu's top entry
+  (above Terminal Emulator) open `maglin.ini` in ConfEdit
+  (`cd /opt/maglin && confedit maglin.confdef`, from the confedit package in `debs/`).
+  The menu entry is `/usr/share/applications/maglin-confedit.desktop`, placed by
+  maguser's `~/.config/menus/xfce-applications.menu` (the system menu with its
+  Layout extended); without the confedit package the entry is hidden.
 
 ---
 

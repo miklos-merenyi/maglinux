@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MagLin Settings
+Comment=Edit the MagLin settings (maglin.ini) with ConfEdit
+Exec=/opt/maglin/confedit maglin.confdef
+Path=/opt/maglin
+Icon=/opt/maglin/maglin.ico
+Terminal=false
+Categories=X-Xfce-Toplevel;
+TryExec=/opt/maglin/confedit
